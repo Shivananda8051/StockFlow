@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+
+  --color-brand-blue: #0089D0;
+  --color-brand-saffron: #FF9800;
+  --color-brand-dark: #0F172A;
+  --color-brand-soft: #F8FAFC;
+  --color-brand-warm: #FFF8F0;
+  --color-brand-cream: #FFFDF9;
+  --color-brand-emerald: #10B981;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 6s ease-in-out infinite 3s;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #1e293b;
+  }
+}
+
+/* Gradient text */
+.gradient-text-blue {
+  background: linear-gradient(135deg, #0089D0 0%, #0066AA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-saffron {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Laptop mockup */
+.laptop-frame {
+  position: relative;
+  perspective: 1200px;
+}
+.laptop-screen {
+  background: #1a1a2e;
+  border-radius: 12px 12px 0 0;
+  padding: 8px 8px 0 8px;
+  position: relative;
+  box-shadow: 0 -2px 20px rgba(0,0,0,0.08);
+}
+.laptop-screen-inner {
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: #fff;
+}
+.laptop-base {
+  background: linear-gradient(180deg, #e2e2e8 0%, #c8c8d0 100%);
+  height: 14px;
+  border-radius: 0 0 8px 8px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.laptop-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: #b0b0bc;
+  border-radius: 0 0 4px 4px;
+}
+.laptop-base-shadow {
+  height: 6px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.08) 0%, transparent 70%);
+  margin: 0 10%;
+}
+
+@media (min-width: 768px) {
+  .laptop-screen { padding: 12px 12px 0 12px; border-radius: 16px 16px 0 0; }
+  .laptop-screen-inner { border-radius: 10px 10px 0 0; }
+  .laptop-base { height: 18px; border-radius: 0 0 12px 12px; }
+  .laptop-base::before { width: 100px; height: 5px; }
+}
