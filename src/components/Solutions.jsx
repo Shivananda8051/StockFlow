@@ -14,7 +14,7 @@ export default function Solutions({ mode }) {
   const accentLight = isStock ? '#00A8FF' : '#FFB74D';
 
   return (
-    <section id="features" className="relative py-20 lg:py-28 bg-white overflow-hidden">
+    <section id="features" className="relative py-20 lg:py-28 bg-white overflow-x-hidden">
       {/* Subtle background */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-[150px] opacity-5" style={{ background: accentColor }} />
 
@@ -45,12 +45,13 @@ export default function Solutions({ mode }) {
         </AnimatedSection>
 
         {/* Tabs + Content */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start overflow-hidden">
 
           {/* Left: Tab navigation */}
           <div className="lg:col-span-4">
             <AnimatedSection>
-              <div className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+              {/* Mobile: icon-only tabs, active shows title */}
+              <div className="flex flex-row lg:hidden gap-1.5 pb-2 w-full">
                 {tabs.map((tab, i) => {
                   const TabIcon = Icons[tab.icon];
                   const isActive = activeTab === i;
@@ -58,23 +59,61 @@ export default function Solutions({ mode }) {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(i)}
-                      className={`relative flex items-center gap-3 px-5 py-4 rounded-xl text-left transition-all duration-300 flex-shrink-0 lg:flex-shrink lg:w-full ${
+                      className={`relative flex items-center gap-1.5 rounded-xl transition-all duration-300 ${
+                        isActive
+                          ? 'bg-white shadow-lg shadow-slate-200/50 px-2.5 py-2.5 flex-1 min-w-0'
+                          : 'hover:bg-slate-50 p-2.5 flex-shrink-0'
+                      }`}
+                      style={isActive ? { border: `1.5px solid ${accentColor}20` } : { border: '1.5px solid transparent' }}
+                    >
+                      <div
+                        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all"
+                        style={{
+                          background: isActive ? `${accentColor}12` : 'rgba(0,0,0,0.03)',
+                          color: isActive ? accentColor : '#94a3b8',
+                        }}
+                      >
+                        {TabIcon && <TabIcon className="w-4 h-4" />}
+                      </div>
+                      {isActive && (
+                        <motion.span
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          className="text-xs font-bold truncate min-w-0"
+                          style={{ color: accentColor }}
+                        >
+                          {tab.title}
+                        </motion.span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Desktop: full tab list */}
+              <div className="hidden lg:flex flex-col gap-2">
+                {tabs.map((tab, i) => {
+                  const TabIcon = Icons[tab.icon];
+                  const isActive = activeTab === i;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(i)}
+                      className={`relative flex items-center gap-3 px-5 py-4 rounded-xl text-left transition-all duration-300 w-full ${
                         isActive
                           ? 'bg-white shadow-lg shadow-slate-200/50'
                           : 'hover:bg-slate-50'
                       }`}
                       style={isActive ? { border: `1.5px solid ${accentColor}20` } : { border: '1.5px solid transparent' }}
                     >
-                      {/* Active indicator */}
                       {isActive && (
                         <motion.div
                           layoutId="solutionIndicator"
-                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full hidden lg:block"
+                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full"
                           style={{ background: accentColor }}
                           transition={{ type: 'spring', stiffness: 400, damping: 35 }}
                         />
                       )}
-
                       <div
                         className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-all"
                         style={{
@@ -84,17 +123,9 @@ export default function Solutions({ mode }) {
                       >
                         {TabIcon && <TabIcon className="w-5 h-5" />}
                       </div>
-
-                      <div className="hidden lg:block">
-                        <div className={`font-bold text-sm transition-colors ${isActive ? 'text-slate-800' : 'text-slate-500'}`}>
-                          {tab.title}
-                        </div>
-                      </div>
-
-                      {/* Mobile: just title */}
-                      <span className="lg:hidden text-sm font-semibold whitespace-nowrap" style={{ color: isActive ? accentColor : '#94a3b8' }}>
+                      <div className={`font-bold text-sm transition-colors ${isActive ? 'text-slate-800' : 'text-slate-500'}`}>
                         {tab.title}
-                      </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -103,7 +134,7 @@ export default function Solutions({ mode }) {
           </div>
 
           {/* Right: Content area */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 min-w-0 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${mode}-${activeTab}`}
@@ -112,47 +143,47 @@ export default function Solutions({ mode }) {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.35, ease: 'easeOut' }}
               >
-                <div className="rounded-2xl bg-slate-50 border border-slate-100 p-8 lg:p-10">
+                <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 sm:p-8 lg:p-10">
                   {/* Icon + headline */}
-                  <div className="flex items-start gap-4 mb-6">
+                  <div className="flex items-start gap-3 sm:gap-4 mb-6">
                     <div
-                      className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+                      className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0"
                       style={{
                         background: `${accentColor}10`,
                         border: `1.5px solid ${accentColor}15`,
                       }}
                     >
-                      {ActiveIcon && <ActiveIcon className="w-6 h-6" style={{ color: accentColor }} />}
+                      {ActiveIcon && <ActiveIcon className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: accentColor }} />}
                     </div>
-                    <div>
-                      <h3 className="font-display text-xl sm:text-2xl font-black text-slate-800 mb-1">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-display text-base sm:text-xl md:text-2xl font-black text-slate-800 mb-1">
                         {active.headline}
                       </h3>
                     </div>
                   </div>
 
                   {/* Description */}
-                  <p className="text-slate-500 text-sm sm:text-base leading-relaxed mb-8">
+                  <p className="text-slate-500 text-xs sm:text-sm md:text-base leading-relaxed mb-8">
                     {active.desc}
                   </p>
 
                   {/* Highlights grid */}
-                  <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                     {active.highlights.map((highlight, i) => (
                       <motion.div
                         key={highlight}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.08 }}
-                        className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-slate-100"
+                        className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white border border-slate-100"
                       >
                         <div
-                          className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
+                          className="w-5 h-5 sm:w-6 sm:h-6 rounded-md flex items-center justify-center flex-shrink-0"
                           style={{ background: `${accentColor}12` }}
                         >
-                          <Icons.Check className="w-3.5 h-3.5" style={{ color: accentColor }} />
+                          <Icons.Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" style={{ color: accentColor }} />
                         </div>
-                        <span className="text-sm font-semibold text-slate-700">{highlight}</span>
+                        <span className="text-xs sm:text-sm font-semibold text-slate-700">{highlight}</span>
                       </motion.div>
                     ))}
                   </div>

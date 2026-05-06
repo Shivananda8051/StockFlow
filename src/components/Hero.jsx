@@ -142,39 +142,8 @@ export default function Hero({ mode, onModeChange }) {
 
           {/* RIGHT — Animated Flow Visualization */}
           <AnimatedSection delay={200} direction="right">
-            <div className="hidden lg:block">
+            <div className="w-full">
               <HeroFlow mode={mode} />
-            </div>
-
-            {/* Tablet/Mobile: simplified version */}
-            <div className="lg:hidden">
-              <div className="glass-card rounded-2xl p-6 max-w-md mx-auto">
-                <div className="text-center mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider" style={{ color: isStock ? '#00A8FF' : '#FFB74D' }}>
-                    {isStock ? 'Inventory Workflow' : 'Restaurant Workflow'}
-                  </span>
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  {(isStock
-                    ? ['Supplier', 'Purchase', 'Receive', 'Store', 'Sell', 'Analyze']
-                    : ['Guest', 'Seat', 'Order', 'Cook', 'Serve', 'Bill']
-                  ).map((step, i) => (
-                    <div key={i} className="text-center p-2">
-                      <div
-                        className="w-10 h-10 rounded-lg mx-auto mb-1.5 flex items-center justify-center text-sm font-bold"
-                        style={{
-                          background: `${isStock ? '#0089D0' : '#FF9800'}15`,
-                          color: isStock ? '#00A8FF' : '#FFB74D',
-                          border: `1px solid ${isStock ? '#0089D0' : '#FF9800'}20`,
-                        }}
-                      >
-                        {i + 1}
-                      </div>
-                      <span className="text-[10px] text-slate-400 font-medium">{step}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </AnimatedSection>
         </div>

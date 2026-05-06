@@ -44,7 +44,7 @@ export default function Footer({ mode }) {
 
       {/* Footer Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-5">
@@ -80,57 +80,59 @@ export default function Footer({ mode }) {
             </div>
           </div>
 
-          {/* Links */}
-          {[
-            {
-              title: 'Products',
-              links: [
-                { name: 'Inventory Management', href: '#features' },
-                { name: 'Restaurant POS', href: '#features' },
-                { name: 'Kitchen Display', href: '#features' },
-                { name: 'Online Ordering', href: '#features' },
-                { name: 'Analytics Dashboard', href: '#features' },
-              ],
-            },
-            {
-              title: 'Company',
-              links: [
-                { name: 'About Us', href: '#' },
-                { name: 'Careers', href: '#' },
-                { name: 'Blog', href: '#' },
-                { name: 'Support Center', href: '#' },
-                { name: 'Contact Us', href: '#contact' },
-              ],
-            },
-            {
-              title: 'Legal',
-              links: [
-                { name: 'Privacy Policy', href: '#' },
-                { name: 'Terms of Service', href: '#' },
-                { name: 'Cookie Policy', href: '#' },
-                { name: 'Refund Policy', href: '#' },
-              ],
-            },
-          ].map((section, i) => (
-            <div key={i}>
-              <h6 className="text-[10px] font-bold uppercase tracking-[2px] text-slate-500 mb-5">
-                {section.title}
-              </h6>
-              <ul className="space-y-3">
-                {section.links.map((link, j) => (
-                  <li key={j}>
-                    <a
-                      href={link.href}
-                      className="group flex items-center gap-1 text-sm text-slate-400 hover:text-white transition-colors"
-                    >
-                      {link.name}
-                      <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Links - 2 columns on mobile, 3 individual columns on lg */}
+          <div className="grid grid-cols-2 lg:contents gap-8">
+            {[
+              {
+                title: 'Products',
+                links: [
+                  { name: 'Inventory Management', href: '#features' },
+                  { name: 'Restaurant POS', href: '#features' },
+                  { name: 'Kitchen Display', href: '#features' },
+                  { name: 'Online Ordering', href: '#features' },
+                  { name: 'Analytics Dashboard', href: '#features' },
+                ],
+              },
+              {
+                title: 'Company',
+                links: [
+                  { name: 'About Us', href: '#' },
+                  { name: 'Careers', href: '#' },
+                  { name: 'Blog', href: '#' },
+                  { name: 'Support Center', href: '#' },
+                  { name: 'Contact Us', href: '#contact' },
+                ],
+              },
+              {
+                title: 'Legal',
+                links: [
+                  { name: 'Privacy Policy', href: '#' },
+                  { name: 'Terms of Service', href: '#' },
+                  { name: 'Cookie Policy', href: '#' },
+                  { name: 'Refund Policy', href: '#' },
+                ],
+              },
+            ].map((section, i) => (
+              <div key={i}>
+                <h6 className="text-[10px] font-bold uppercase tracking-[2px] text-slate-500 mb-5">
+                  {section.title}
+                </h6>
+                <ul className="space-y-3">
+                  {section.links.map((link, j) => (
+                    <li key={j}>
+                      <a
+                        href={link.href}
+                        className="group flex items-center gap-1 text-sm text-slate-400 hover:text-white transition-colors"
+                      >
+                        {link.name}
+                        <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

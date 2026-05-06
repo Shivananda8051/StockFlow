@@ -8,6 +8,7 @@ export default function Features({ mode }) {
   const items = features[mode];
   const isStock = mode === 'stockflow';
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [expandedIndex, setExpandedIndex] = useState(null);
   const accentColor = isStock ? '#0089D0' : '#FF9800';
   const accentLight = isStock ? '#00A8FF' : '#FFB74D';
 
@@ -36,8 +37,8 @@ export default function Features({ mode }) {
           </p>
         </AnimatedSection>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {/* Desktop/Tablet Grid */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {items.map((feature, i) => {
             const Icon = Icons[feature.icon];
             const isHovered = hoveredIndex === i;
@@ -81,6 +82,61 @@ export default function Features({ mode }) {
                     <h4 className="font-bold text-slate-800 text-sm mb-2">{feature.title}</h4>
                     <p className="text-xs text-slate-400 leading-relaxed">{feature.desc}</p>
                   </div>
+                </div>
+              </AnimatedSection>
+            );
+          })}
+        </div>
+
+        {/* Mobile Accordion */}
+        <div className="sm:hidden space-y-2">
+          {items.map((feature, i) => {
+            const Icon = Icons[feature.icon];
+            const isExpanded = expandedIndex === i;
+
+            return (
+              <AnimatedSection key={`${mode}-mobile-${i}`} delay={i * 20}>
+                <div className="rounded-xl bg-white border border-slate-100 overflow-hidden">
+                  <button
+                    onClick={() => setExpandedIndex(isExpanded ? null : i)}
+                    className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
+                  >
+                    <div
+                      className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{
+                        background: isExpanded ? `${accentColor}12` : 'rgba(0,0,0,0.03)',
+                        border: isExpanded ? `1px solid ${accentColor}20` : '1px solid transparent',
+                      }}
+                    >
+                      {Icon && (
+                        <Icon
+                          className="w-4 h-4"
+                          style={{ color: isExpanded ? accentColor : '#94a3b8' }}
+                        />
+                      )}
+                    </div>
+                    <h4 className={`font-bold text-sm flex-1 ${isExpanded ? 'text-slate-800' : 'text-slate-600'}`}>
+                      {feature.title}
+                    </h4>
+                    <Icons.ChevronDown
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-300 flex-shrink-0 ${isExpanded ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  <AnimatePresence>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-xs text-slate-400 leading-relaxed px-4 pb-4 pl-16">
+                          {feature.desc}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </AnimatedSection>
             );

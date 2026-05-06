@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:lordicon.com)",
+      "WebFetch(domain:unlimited-elements.com)",
+      "Bash(curl -s \"https://cdn.lordicon.com/lupuorrc.json\")",
+      "WebFetch(domain:react.lordicon.com)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

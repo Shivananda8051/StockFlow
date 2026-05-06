@@ -119,7 +119,7 @@ export default function HeroFlow({ mode }) {
         </svg>
 
         {/* Flow nodes - positioned in S-curve */}
-        <div className="relative" style={{ minHeight: '320px' }}>
+        <div className="relative" style={{ minHeight: '250px' }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={mode}
@@ -129,7 +129,7 @@ export default function HeroFlow({ mode }) {
               transition={{ duration: 0.4 }}
             >
               {/* Row 1: Steps 0, 1, 2 */}
-              <div className="flex justify-between items-center mb-16 px-2">
+              <div className="flex justify-between items-center mb-8 sm:mb-16 px-1 sm:px-2">
                 {steps.slice(0, 3).map((step, i) => (
                   <FlowNode
                     key={`${mode}-${i}`}
@@ -147,7 +147,7 @@ export default function HeroFlow({ mode }) {
               </div>
 
               {/* Row 2: Steps 5, 4, 3 (reversed for S-curve) */}
-              <div className="flex justify-between items-center flex-row-reverse px-2">
+              <div className="flex justify-between items-center flex-row-reverse px-1 sm:px-2">
                 {steps.slice(3, 6).map((step, i) => (
                   <FlowNode
                     key={`${mode}-${i + 3}`}
@@ -224,7 +224,7 @@ function FlowNode({ step, index, isActive, isPast, accentColor, accentLight, isS
 
       {/* Node circle */}
       <div
-        className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center transition-all duration-500 ${
+        className={`relative w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl flex items-center justify-center transition-all duration-500 ${
           isActive
             ? 'shadow-lg'
             : isPast
@@ -241,7 +241,7 @@ function FlowNode({ step, index, isActive, isPast, accentColor, accentLight, isS
       >
         {Icon && (
           <Icon
-            className="w-6 h-6 sm:w-7 sm:h-7 transition-colors duration-500"
+            className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 transition-colors duration-500"
             style={{ color: isActive ? accentLight : 'rgba(255,255,255,0.5)' }}
           />
         )}
@@ -263,7 +263,7 @@ function FlowNode({ step, index, isActive, isPast, accentColor, accentLight, isS
 
       {/* Label */}
       <span
-        className={`text-[11px] sm:text-xs font-semibold text-center transition-colors duration-500 max-w-[80px] leading-tight ${
+        className={`text-[9px] sm:text-[11px] md:text-xs font-semibold text-center transition-colors duration-500 max-w-[60px] sm:max-w-[80px] leading-tight ${
           isActive ? 'text-white' : 'text-white/40'
         }`}
       >
